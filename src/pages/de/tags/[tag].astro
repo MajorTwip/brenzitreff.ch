@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PostCard from '../../../components/PostCard.astro';
+import { publishedPosts, tagSlug } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await publishedPosts();
+  const tags = new Map<string, string>();
+  for (const post of posts) for (const tag of post.data.tags) tags.set(tagSlug(tag), tag);
+  return [...tags].map(([slug, tag]) => ({
+    params: { tag: slug },
+    props: { tag, posts: posts.filter((post) => post.data.tags.some((item) => tagSlug(item) === slug)) },
+  }));
+}
+
+const { tag, posts } = Astro.props;
+---
+<BaseLayout title={tag}>
+  <a class="back" href="/de/tags/">← Alle Themen</a>
+  <h1>{tag}</h1>
+  {posts.map((post) => <PostCard post={post} />)}
+</BaseLayout>

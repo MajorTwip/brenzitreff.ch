@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { publishedPosts, tagSlug } from '../../../lib/posts';
+
+const posts = await publishedPosts();
+const tags = new Map<string, string>();
+for (const post of posts) for (const tag of post.data.tags) tags.set(tagSlug(tag), tag);
+---
+<BaseLayout title="Themen">
+  <h1>Themen</h1>
+  {tags.size ? <div class="tags tag-list">{[...tags].map(([slug, tag]) => (
+    <a href={`/de/tags/${encodeURIComponent(slug)}/`}>{tag}</a>
+  ))}</div> : <p>Noch keine Themen vorhanden.</p>}
+</BaseLayout>

@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { publishedPosts } from '../../lib/posts';
+
+const posts = await publishedPosts();
+---
+<BaseLayout>
+  <section class="intro">
+    <p class="eyebrow">Willkommen bei</p>
+    <h1>Brenzitreff<span>.</span></h1>
+    <p>Beiträge und Informationen auf einen Blick.</p>
+  </section>
+  <section aria-labelledby="beitraege">
+    <h2 id="beitraege" class="section-title">Aktuelle Beiträge</h2>
+    {posts.length ? posts.map((post) => <PostCard post={post} />) : <p>Noch keine Beiträge veröffentlicht.</p>}
+  </section>
+</BaseLayout>
