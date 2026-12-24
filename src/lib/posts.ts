@@ -10,7 +10,9 @@ export function postSlug(id: string) {
 }
 
 export function tagSlug(tag: string) {
-  return tag.toLocaleLowerCase('de').trim().replace(/\s+/g, '-');
+  return tag.normalize('NFC').toLocaleLowerCase('de')
+    .replace(/[^\p{L}\p{N}]+/gu, '-')
+    .replace(/^-|-$/g, '');
 }
 
 export function formatDate(date: Date) {
